@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Compass - Your Path to Success</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quiz-card {
+            transform: perspective(1000px) rotateY(0deg);
+            transition: transform 0.6s;
+        }
+
+        .quiz-card:hover {
+            transform: perspective(1000px) rotateY(5deg);
+        }
+
+        .career-card {
+            transition: all 0.3s ease;
+        }
+
+        .career-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .typing-effect {
+            border-right: 2px solid #667eea;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                border-color: transparent;
+            }
+
+            51%,
+            100% {
+                border-color: #667eea;
+            }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #10b981;
+        }
+
+        .notification.error {
+            background: #ef4444;
+        }
+
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 50%, #2c5f8f 100%);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .auth-card {
+            backdrop-filter: blur(16px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.125);
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            z-index: 1;
+            top: 100%;
+            margin-top: 5px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .profile-section {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+
+        /* New Login Page Styles */
+        .left-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .logo-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+            transform: rotate(-5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .compass-logo {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            margin: 0 auto 1rem;
+        }
+
+        .compass-circle {
+            width: 100%;
+            height: 100%;
+            border: 8px solid #1e4a72;
+            border-radius: 50%;
+            position: relative;
+            background: radial-gradient(circle, #fff 30%, #f0f8ff 100%);
+        }
+
+        .compass-needle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+        }
+
+        .needle-north {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 40px solid #e67e22;
+        }
+
+        .needle-south {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 40px solid #1e4a72;
+        }
+
+        .compass-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            background: #e67e22;
+            border-radius: 50%;
+            border: 3px solid #1e4a72;
+        }
+
+        .compass-person {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #1e4a72;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            text-align: center;
+            color: #1e4a72;
+        }
+
+        .logo-text h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 3rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .right-section {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .tab-btn:not(.active) {
+            background: white;
+            color: #666;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f0f8ff;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+            padding: 0 15px;
+        }
+
+        .input-container:focus-within {
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .input-icon {
+            color: #999;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .form-input-new {
+            flex: 1;
+            padding: 15px 0;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .form-input-new::placeholder {
+            color: #999;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+
+        .forgot-password a {
+            color: #4a90e2;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+        }
+
+        .journey-text {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .journey-title {
+            color: #4a90e2;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .journey-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 80%;
+            left: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(0.5deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+
+            .left-section {
+                flex: 0 0 40%;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .logo-container {
+                padding: 2rem;
+            }
+
+            .compass-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .register-form {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gray-50">
+    <!-- Notification Container -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen"
+        class="fixed inset-0 bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center z-50">
+        <div class="text-center text-white">
+            <div class="animate-spin rounded-full h-32 w-32 border-t-2 border-white mb-4 mx-auto"></div>
+            <h2 class="text-2xl font-bold">Loading Career Compass...</h2>
+            <p class="mt-2">Preparing your personalized career journey</p>
+        </div>
+    </div>
+
+    <!-- Authentication Section - NEW DESIGN -->
+    <div id="authSection" class="auth-container">
+        <div class="left-section">
+            <div class="floating-elements">
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+            </div>
+
+            <h1 class="page-title">Career Compass</h1>
+
+            <div class="logo-container">
+                <div class="compass-logo">
+                    <div class="compass-circle">
+                        <div class="compass-needle">
+                            <div class="needle-north"></div>
+                            <div class="needle-south"></div>
+                        </div>
+                        <div class="compass-center"></div>
+                        <div class="compass-person">👤</div>
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <h1>CAREER<br>COMPASS</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="login-container">
+                <h2 class="section-title">Let's Start</h2>
+
+                <div class="tab-buttons">
+                    <button id="loginTabNew" class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                    <button id="registerTabNew" class="tab-btn" onclick="switchAuthTab('register')">Sign up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginFormNew">
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="loginEmailNew" class="form-input-new" placeholder="Email Address"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="loginPasswordNew" class="form-input-new" placeholder="Password"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#" onclick="showForgotPassword()">Forgot Password? Click Here</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">LOGIN</button>
+                    <p class="text-center text-sm text-gray-600 mt-4">
+                        Demo credentials: admin@demo.com / password123
+                    </p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerFormNew" class="register-form">
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="registerNameNew" class="form-input-new" placeholder="Full Name"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="registerEmailNew" class="form-input-new" placeholder="Email Address"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="registerPasswordNew" class="form-input-new"
+                                placeholder="Create Password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">📍</span>
+                            <select id="registerLocationNew" class="form-input-new" required
+                                style="background: transparent; border: none; width: 100%; padding: 15px 0; outline: none;">
+                                <option value="">Select Location</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Chennai">Chennai</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Ahmedabad">Ahmedabad</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">🎓</span>
+                            <select id="registerEducationNew" class="form-input-new" required
+                                style="background: transparent; border: none; width: 100%; padding: 15px 0; outline: none;">
+                                <option value="">Select Education</option>
+                                <option value="10th Grade">10th Grade</option>
+                                <option value="12th Grade">12th Grade</option>
+                                <option value="Undergraduate">Undergraduate</option>
+                                <option value="Graduate">Graduate</option>
+                                <option value="Postgraduate">Postgraduate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">🎂</span>
+                            <input type="number" id="registerAgeNew" class="form-input-new" placeholder="Age" min="13"
+                                max="100" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-container">
+                            <span class="input-icon">📱</span>
+                            <input type="tel" id="registerPhoneNew" class="form-input-new" placeholder="Phone Number"
+                                required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">SIGN UP</button>
+                </form>
+
+                <div class="journey-text">
+                    <div class="journey-title">Your Career Journey Starts Here</div>
+                    <div class="journey-description">
+                        Discover your perfect career path with personalized guidance and comprehensive resources
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-lg sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-2">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">CC</span>
+                        </div>
+                        <span class="text-2xl font-bold text-gray-800">Career Compass</span>
+                    </div>
+
+                    <div class="hidden md:flex space-x-6">
+                        <button onclick="showSection('home')"
+                            class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Home</button>
+                        <button onclick="showSection('dashboard')"
+                            class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Dashboard</button>
+                        <button onclick="showSection('quiz')"
+                            class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Quizzes</button>
+                        <button onclick="showSection('careers')"
+                            class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Careers</button>
+                        <button onclick="showSection('scholarships')"
+                            class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Scholarships</button>
+                        <button onclick="showSection('profile')"
+                            class="text-gray-700 hover:text-blue-600 transition duration-300 font-medium">Profile</button>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="dropdown">
+                            <button
+                                class="flex items-center space-x-2 bg-blue-100 px-4 py-2 rounded-full hover:bg-blue-200 transition duration-300">
+                                <span
+                                    class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-semibold"
+                                    id="userAvatar">U</span>
+                                <span id="userName" class="font-medium text-gray-800">User</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="dropdown-content">
+                                <a href="#" onclick="showSection('profile')">My Profile</a>
+                                <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+                                <a href="#" onclick="logout()" class="text-red-600 hover:bg-red-50">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="homeSection" class="min-h-screen gradient-bg text-white">
+            <div class="container mx-auto px-4 py-20">
+                <div class="text-center">
+                    <h1 class="text-6xl font-bold mb-6 floating">
+                        Discover Your <span class="text-yellow-300">Dream Career</span>
+                    </h1>
+                    <p class="text-xl mb-8 max-w-3xl mx-auto">
+                        Get personalized career recommendations, explore 1000+ career paths, and build your roadmap to
+                        success with AI-powered guidance.
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                        <button onclick="showSection('quiz')"
+                            class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+                            Start Career Quiz
+                        </button>
+                        <button onclick="showSection('careers')"
+                            class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-blue-600 transition duration-300">
+                            Explore Careers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 mt-20">
+                    <div class="glass-effect p-6 rounded-lg text-center">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Personalized Guidance</h3>
+                        <p>AI-powered recommendations based on your interests, skills, and personality</p>
+                    </div>
+                    <div class="glass-effect p-6 rounded-lg text-center">
+                        <div class="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Comprehensive Database</h3>
+                        <p>Explore 1000+ careers with detailed roadmaps, skills, and opportunities</p>
+                    </div>
+                    <div class="glass-effect p-6 rounded-lg text-center">
+                        <div class="w-16 h-16 bg-purple-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Real-time Opportunities</h3>
+                        <p>Stay updated with latest jobs, internships, scholarships, and resources</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profileSection" class="min-h-screen profile-section py-20 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">My Profile</h2>
+
+                <div class="max-w-4xl mx-auto">
+                    <!-- Profile Header -->
+                    <div class="profile-card rounded-lg p-8 mb-8 text-white">
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div
+                                class="w-24 h-24 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4 md:mb-0 md:mr-6">
+                                <span class="text-3xl font-bold" id="profileAvatar">U</span>
+                            </div>
+                            <div class="text-center md:text-left flex-1">
+                                <h3 class="text-2xl font-bold mb-2" id="profileName">User Name</h3>
+                                <p class="text-lg opacity-90 mb-2" id="profileEmail">user@email.com</p>
+                                <p class="opacity-75" id="profileJoinDate">Member since January 2025</p>
+                            </div>
+                            <div class="mt-4 md:mt-0">
+                                <button onclick="editProfile()"
+                                    class="bg-white bg-opacity-20 hover:bg-opacity-30 px-6 py-2 rounded-lg font-medium transition duration-300">
+                                    Edit Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Personal Information -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-semibold mb-4 text-gray-800">Personal Information</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Full Name:</span>
+                                    <span class="font-medium" id="profileFullName">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Age:</span>
+                                    <span class="font-medium" id="profileAge">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Location:</span>
+                                    <span class="font-medium" id="profileLocation">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Education:</span>
+                                    <span class="font-medium" id="profileEducation">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Phone:</span>
+                                    <span class="font-medium" id="profilePhone">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Academic Progress -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-semibold mb-4 text-gray-800">Academic Progress</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm text-gray-700">Career Interest Quiz</span>
+                                        <span class="text-sm text-gray-700" id="interestQuizStatus">Not Completed</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" id="interestQuizBar"
+                                            style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm text-gray-700">Aptitude Quiz</span>
+                                        <span class="text-sm text-gray-700" id="aptitudeQuizStatus">Not Completed</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" id="aptitudeQuizBar"
+                                            style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm text-gray-700">Personality Quiz</span>
+                                        <span class="text-sm text-gray-700" id="personalityQuizStatus">Not
+                                            Completed</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-purple-600 h-2 rounded-full" id="personalityQuizBar"
+                                            style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Career Interests -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-semibold mb-4 text-gray-800">Career Interests</h4>
+                            <div id="careerInterests" class="space-y-2">
+                                <p class="text-gray-600">Complete the career quiz to discover your interests</p>
+                            </div>
+                        </div>
+
+                        <!-- Saved Careers -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-semibold mb-4 text-gray-800">Saved Careers</h4>
+                            <div id="profileSavedCareers" class="space-y-2">
+                                <p class="text-gray-600">No careers saved yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Achievement Stats -->
+                        <div class="bg-white rounded-lg shadow-md p-6 md:col-span-2">
+                            <h4 class="text-xl font-semibold mb-4 text-gray-800">Achievement Statistics</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="text-center p-4 bg-blue-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-blue-600" id="totalQuizzes">0</div>
+                                    <div class="text-sm text-gray-600">Quizzes Completed</div>
+                                </div>
+                                <div class="text-center p-4 bg-green-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-green-600" id="totalCareersExplored">0</div>
+                                    <div class="text-sm text-gray-600">Careers Explored</div>
+                                </div>
+                                <div class="text-center p-4 bg-purple-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-purple-600" id="totalCareersSaved">0</div>
+                                    <div class="text-sm text-gray-600">Careers Saved</div>
+                                </div>
+                                <div class="text-center p-4 bg-orange-50 rounded-lg">
+                                    <div class="text-2xl font-bold text-orange-600" id="profileScore">0</div>
+                                    <div class="text-sm text-gray-600">Profile Score</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="min-h-screen bg-gray-50 py-20 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Your Personalized Dashboard</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Profile Overview -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">Profile Overview</h3>
+                        <div id="profileOverview">
+                            <p class="text-gray-600 mb-2"><strong>Education:</strong> <span id="userEducation">Not
+                                    specified</span></p>
+                            <p class="text-gray-600 mb-2"><strong>Location:</strong> <span id="userLocation">Not
+                                    specified</span></p>
+                            <p class="text-gray-600 mb-2"><strong>Quizzes Completed:</strong> <span
+                                    id="quizzesCompleted">0/3</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Careers -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">Recommended Careers</h3>
+                        <div id="recommendedCareers" class="space-y-3">
+                            <p class="text-gray-600">Complete the career quiz to get personalized recommendations</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracker -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">Progress Tracker</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm text-gray-700">Career Interest Quiz</span>
+                                    <span class="text-sm text-gray-700" id="interestQuizProgress">0%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-600 h-2 rounded-full" id="interestQuizBarDash"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm text-gray-700">Aptitude Quiz</span>
+                                    <span class="text-sm text-gray-700" id="aptitudeQuizProgress">0%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-600 h-2 rounded-full" id="aptitudeQuizBarDash"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm text-gray-700">Personality Quiz</span>
+                                    <span class="text-sm text-gray-700" id="personalityQuizProgress">0%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-purple-600 h-2 rounded-full" id="personalityQuizBarDash"
+                                        style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest Opportunities -->
+                    <div class="bg-white rounded-lg shadow-md p-6 md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-4">Latest Opportunities</h3>
+                        <div id="latestOpportunities">
+                            <div class="animate-pulse space-y-3">
+                                <div class="h-20 bg-gray-200 rounded"></div>
+                                <div class="h-20 bg-gray-200 rounded"></div>
+                                <div class="h-20 bg-gray-200 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saved Careers -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">Saved Careers</h3>
+                        <div id="savedCareers">
+                            <p class="text-gray-600">No careers saved yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quizSection" class="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 py-20 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Career Assessment Quizzes</h2>
+                <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                    Discover your perfect career path through our comprehensive assessment system. Complete all three
+                    quizzes for the most accurate recommendations.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="quiz-card bg-white rounded-lg shadow-lg p-6 text-center">
+                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🎯</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Career Interest</h3>
+                        <p class="text-gray-600 mb-4">Identify your passions and interests to find careers that align
+                            with what you love</p>
+                        <button onclick="startQuiz('interest')"
+                            class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition duration-300">
+                            Start Quiz
+                        </button>
+                    </div>
+
+                    <div class="quiz-card bg-white rounded-lg shadow-lg p-6 text-center">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">🧠</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Aptitude Test</h3>
+                        <p class="text-gray-600 mb-4">Evaluate your logical reasoning, creativity, and problem-solving
+                            abilities</p>
+                        <button onclick="startQuiz('aptitude')"
+                            class="bg-green-600 text-white px-6 py-3 rounded-full hover:bg-green-700 transition duration-300">
+                            Start Quiz
+                        </button>
+                    </div>
+
+                    <div class="quiz-card bg-white rounded-lg shadow-lg p-6 text-center">
+                        <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-3xl">👤</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Personality</h3>
+                        <p class="text-gray-600 mb-4">Understand your personality traits and how they influence your
+                            career choices</p>
+                        <button onclick="startQuiz('personality')"
+                            class="bg-purple-600 text-white px-6 py-3 rounded-full hover:bg-purple-700 transition duration-300">
+                            Start Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Container -->
+                <div id="quizContainer" class="hidden">
+                    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 id="quizTitle" class="text-2xl font-bold text-gray-800"></h3>
+                                <span id="quizProgress" class="text-sm text-gray-600"></span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="progressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                                    style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div id="questionContainer" class="mb-8">
+                            <!-- Questions will be loaded here -->
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button id="prevQuestion"
+                                class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition duration-300"
+                                onclick="previousQuestion()" disabled>
+                                Previous
+                            </button>
+                            <button id="nextQuestion"
+                                class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300"
+                                onclick="nextQuestion()">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Results -->
+                <div id="quizResults" class="hidden">
+                    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Your Results</h3>
+                        <div id="resultsContent">
+                            <!-- Results will be displayed here -->
+                        </div>
+                        <div class="text-center mt-8">
+                            <button onclick="showSection('dashboard')"
+                                class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-300">
+                                View Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Careers Section -->
+        <section id="careersSection" class="min-h-screen bg-white py-20 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Explore 1000+ Careers</h2>
+                <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                    Comprehensive career database with detailed roadmaps, salary information, required skills, and
+                    growth opportunities.
+                </p>
+
+                <!-- Search and Filter -->
+                <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <input type="text" id="careerSearch" placeholder="Search careers..."
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                        <select id="categoryFilter"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Categories</option>
+                            <option value="technology">Technology</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="finance">Finance</option>
+                            <option value="education">Education</option>
+                            <option value="government">Government</option>
+                            <option value="defense">Defense</option>
+                            <option value="arts">Arts & Entertainment</option>
+                            <option value="business">Business</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="law">Law</option>
+                            <option value="science">Science</option>
+                            <option value="social">Social Services</option>
+                        </select>
+
+                        <select id="salaryFilter"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Salaries</option>
+                            <option value="0-3">₹0-3 LPA</option>
+                            <option value="3-6">₹3-6 LPA</option>
+                            <option value="6-12">₹6-12 LPA</option>
+                            <option value="12-25">₹12-25 LPA</option>
+                            <option value="25+">₹25+ LPA</option>
+                        </select>
+
+                        <button onclick="filterCareers()"
+                            class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Career Cards -->
+                <div id="careerGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Career cards will be loaded here -->
+                </div>
+
+                <!-- Load More Button -->
+                <div class="text-center mt-12">
+                    <button id="loadMoreCareers" onclick="loadMoreCareers()"
+                        class="bg-gray-600 text-white px-8 py-3 rounded-lg hover:bg-gray-700 transition duration-300">
+                        Load More Careers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scholarships Section -->
+        <section id="scholarshipsSection"
+            class="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-50 py-20 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Scholarships & Financial Aid</h2>
+                <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                    Discover scholarships, grants, and financial aid opportunities for your education and career
+                    development.
+                </p>
+                <a href="https://www.nationalmerit.org/s/1758/start.aspx?gid=2&pgid=61"></a>
+                <!-- Scholarship Filters -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <select id="scholarshipType"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">All Types</option>
+                            <option value="merit">Merit-based</option>
+                            <option value="need">Need-based</option>
+                            <option value="minority">Minority</option>
+                            <option value="women">Women</option>
+                            <option value="international">International</option>
+                        </select>
+
+                        <select id="scholarshipLevel"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">All Levels</option>
+                            <option value="undergraduate">Undergraduate</option>
+                            <option value="graduate">Graduate</option>
+                            <option value="phd">PhD</option>
+                            <option value="research">Research</option>
+                        </select>
+
+                        <select id="scholarshipCountry"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">All Countries</option>
+                            <option value="india">India</option>
+                            <option value="usa">USA</option>
+                            <option value="uk">UK</option>
+                            <option value="canada">Canada</option>
+                            <option value="australia">Australia</option>
+                            <option value="germany">Germany</option>
+                        </select>
+
+                        <button onclick="filterScholarships()"
+                            class="bg-orange-600 text-white px-6 py-2 rounded-lg hover:bg-orange-700 transition duration-300">
+                            Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scholarships Grid -->
+                <div id="scholarshipsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Scholarship cards will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Career Detail Modal -->
+    <div id="careerModal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-40 hidden modal-backdrop">
+        <div class="bg-white rounded-lg max-w-6xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="careerModalTitle" class="text-3xl font-bold text-gray-800"></h3>
+                    <div class="flex space-x-2">
+                        <button onclick="saveCareer()"
+                            class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                            <span id="saveCareerIcon">💾</span> Save
+                        </button>
+                        <button onclick="shareCareer()"
+                            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                            📤 Share
+                        </button>
+                        <button onclick="closeCareerModal()"
+                            class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition duration-300">
+                            ✕ Close
+                        </button>
+                    </div>
+                </div>
+
+                <div id="careerModalContent" class="grid md:grid-cols-3 gap-6">
+                    <!-- Career details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">CC</span>
+                        </div>
+                        <span class="text-2xl font-bold">Career Compass</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Guiding students to their dream careers with AI-powered recommendations and comprehensive
+                        resources.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="showSection('home')"
+                                class="hover:text-white transition duration-300">Home</button></li>
+                        <li><button onclick="showSection('quiz')"
+                                class="hover:text-white transition duration-300">Career Quiz</button></li>
+                        <li><button onclick="showSection('careers')"
+                                class="hover:text-white transition duration-300">Explore Careers</button></li>
+                        <li><button onclick="showSection('scholarships')"
+                                class="hover:text-white transition duration-300">Scholarships</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition duration-300">Study Materials</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Mock Tests</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Career Blogs</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Success Stories</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📧 support@careercompass.com</li>
+                        <li>📱 +91-9876543210</li>
+                        <li>📍 Mumbai, India</li>
+                        <li class="flex space-x-3 mt-4">
+                            <a href="#" class="hover:text-blue-400 transition duration-300">📘 Facebook</a>
+                            <a href="#" class="hover:text-blue-400 transition duration-300">🐦 Twitter</a>
+                            <a href="#" class="hover:text-pink-400 transition duration-300">📷 Instagram</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Career Compass. All rights reserved. | Made with ❤️ for students worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // API Base URL - Update this to your backend URL
+        const API_BASE_URL = 'http://localhost:5003/api';
+
+        // Global Variables
+        let currentUser = null;
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizAnswers = [];
+        let careers = [];
+        let displayedCareers = [];
+        let careersPerPage = 9;
+        let currentPage = 0;
+
+        // API Service
+        const apiService = {
+            // Auth APIs
+            async register(userData) {
+                const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+                return await response.json();
+            },
+
+            async login(credentials) {
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(credentials)
+                });
+                return await response.json();
+            },
+
+            async getCurrentUser() {
+                const token = localStorage.getItem('token');
+                if (!token) return null;
+
+                const response = await fetch(`${API_BASE_URL}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    return await response.json();
+                } else {
+                    localStorage.removeItem('token');
+                    return null;
+                }
+            },
+
+            // Career APIs
+            async getCareers(filters = {}) {
+                const params = new URLSearchParams(filters).toString();
+                const response = await fetch(`${API_BASE_URL}/careers?${params}`);
+                return await response.json();
+            },
+
+            async getCareer(id) {
+                const response = await fetch(`${API_BASE_URL}/careers/${id}`);
+                return await response.json();
+            },
+
+            // Quiz APIs
+            async saveQuizResults(quizData) {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE_URL}/quizzes/results`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(quizData)
+                });
+                return await response.json();
+            },
+
+            // User APIs
+            async saveCareer(careerId) {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE_URL}/users/save-career`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ careerId })
+                });
+                return await response.json();
+            },
+
+            async getSavedCareers() {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE_URL}/users/saved-careers`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                return await response.json();
+            },
+
+            async updateProfile(profileData) {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE_URL}/users/profile`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(profileData)
+                });
+                return await response.json();
+            }
+        };
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(async function () {
+                document.getElementById('loadingScreen').style.display = 'none';
+                await initializeApp();
+            }, 2000);
+        });
+
+        async function initializeApp() {
+            // Check if user is logged in via backend
+            const token = localStorage.getItem('token');
+            if (token) {
+                currentUser = await apiService.getCurrentUser();
+                if (currentUser) {
+                    showMainApp();
+                } else {
+                    showAuthSection();
+                }
+            } else {
+                showAuthSection();
+            }
+
+            // Load careers from backend
+            await loadCareersFromBackend();
+
+            // Setup event listeners
+            setupEventListeners();
+            initializeMermaid();
+        }
+
+        async function loadCareersFromBackend() {
+            try {
+                const data = await apiService.getCareers();
+                careers = data.careers || [];
+                if (careers.length === 0) {
+                    // Fallback to local data if backend returns empty
+                    generateCareersDatabase();
+                } else {
+                    displayedCareers = careers.slice(0, careersPerPage);
+                }
+            } catch (error) {
+                console.error('Error loading careers from backend:', error);
+                // Fallback to local data if backend fails
+                generateCareersDatabase();
+            }
+        }
+
+        // Updated Authentication Functions
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmailNew').value;
+            const password = document.getElementById('loginPasswordNew').value;
+
+            try {
+                const result = await apiService.login({ email, password });
+
+                if (result.token) {
+                    localStorage.setItem('token', result.token);
+                    currentUser = result.user;
+                    showNotification('Login successful!', 'success');
+                    showMainApp();
+                    showSection('dashboard');
+                } else {
+                    showNotification(result.message || 'Login failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Login failed. Please try again.', 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerNameNew').value;
+            const email = document.getElementById('registerEmailNew').value;
+            const password = document.getElementById('registerPasswordNew').value;
+            const location = document.getElementById('registerLocationNew').value;
+            const education = document.getElementById('registerEducationNew').value;
+            const age = parseInt(document.getElementById('registerAgeNew').value);
+            const phone = document.getElementById('registerPhoneNew').value;
+
+            try {
+                const result = await apiService.register({
+                    name, email, password, location, education, age, phone
+                });
+
+                if (result.token) {
+                    localStorage.setItem('token', result.token);
+                    currentUser = result.user;
+                    showNotification('Registration successful!', 'success');
+                    showMainApp();
+                    showSection('dashboard');
+                } else {
+                    showNotification(result.message || 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Registration failed. Please try again.', 'error');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            currentUser = null;
+            showNotification('Logged out successfully!', 'success');
+            showAuthSection();
+        }
+
+        // Authentication Functions
+        function showAuthSection() {
+            document.getElementById('authSection').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            updateUserProfile();
+            loadDashboard();
+            loadLatestOpportunities();
+            loadScholarships();
+        }
+
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById('loginTabNew');
+            const registerTab = document.getElementById('registerTabNew');
+            const loginForm = document.getElementById('loginFormNew');
+            const registerForm = document.getElementById('registerFormNew');
+
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+            } else {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                registerForm.style.display = 'block';
+                loginForm.style.display = 'none';
+            }
+        }
+
+        function updateUserProfile() {
+            if (!currentUser) return;
+
+            // Update navigation
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+
+            // Update profile section
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profileAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('profileJoinDate').textContent = 'Member since ' + new Date(currentUser.createdAt || currentUser.joinDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+            // Update personal information
+            document.getElementById('profileFullName').textContent = currentUser.name;
+            document.getElementById('profileAge').textContent = currentUser.age || 'Not specified';
+            document.getElementById('profileLocation').textContent = currentUser.location || 'Not specified';
+            document.getElementById('profileEducation').textContent = currentUser.education || 'Not specified';
+            document.getElementById('profilePhone').textContent = currentUser.phone || 'Not specified';
+
+            updateProfileProgress();
+            updateProfileStats();
+            loadSavedCareers();
+        }
+
+        function updateProfileProgress() {
+            const quizResults = currentUser.quizResults || {};
+
+            ['interest', 'aptitude', 'personality'].forEach(quizType => {
+                const completed = quizResults[quizType] ? 100 : 0;
+                const status = completed === 100 ? 'Completed' : 'Not Completed';
+
+                // Update profile section
+                document.getElementById(quizType + 'QuizStatus').textContent = status;
+                document.getElementById(quizType + 'QuizBar').style.width = completed + '%';
+
+                // Update dashboard section
+                const progressEl = document.getElementById(quizType + 'QuizProgress');
+                const barEl = document.getElementById(quizType + 'QuizBarDash');
+                if (progressEl) progressEl.textContent = completed + '%';
+                if (barEl) barEl.style.width = completed + '%';
+            });
+
+            const completedCount = Object.keys(quizResults).length;
+            const quizzesCompletedEl = document.getElementById('quizzesCompleted');
+            if (quizzesCompletedEl) {
+                quizzesCompletedEl.textContent = `${completedCount}/3`;
+            }
+        }
+
+        function updateProfileStats() {
+            const quizResults = currentUser.quizResults || {};
+            const savedCareers = currentUser.savedCareers || [];
+
+            document.getElementById('totalQuizzes').textContent = Object.keys(quizResults).length;
+            document.getElementById('totalCareersExplored').textContent = Math.floor(Math.random() * 20) + 5; // Simulated
+            document.getElementById('totalCareersSaved').textContent = savedCareers.length;
+
+            // Calculate profile score based on activity
+            const quizScore = Object.keys(quizResults).length * 20;
+            const careerScore = savedCareers.length * 5;
+            const profileScore = Math.min(quizScore + careerScore, 100);
+            document.getElementById('profileScore').textContent = profileScore;
+        }
+
+        // Navigation Functions
+        function showSection(sectionName) {
+            try {
+                // Hide all sections
+                const sections = ['homeSection', 'dashboardSection', 'quizSection', 'careersSection', 'scholarshipsSection', 'profileSection'];
+                sections.forEach(section => {
+                    const element = document.getElementById(section);
+                    if (element) {
+                        element.classList.add('hidden');
+                    }
+                });
+
+                // Show selected section
+                const targetSection = document.getElementById(sectionName + 'Section');
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+
+                // Load section-specific data
+                switch (sectionName) {
+                    case 'dashboard':
+                        loadDashboard();
+                        break;
+                    case 'careers':
+                        loadCareers();
+                        break;
+                    case 'scholarships':
+                        loadScholarships();
+                        break;
+                    case 'profile':
+                        updateUserProfile();
+                        break;
+                }
+            } catch (error) {
+                console.log('Section navigation:', sectionName);
+                // Don't show error notification for navigation
+            }
+        }
+
+        // Dashboard Functions
+        function loadDashboard() {
+            if (!currentUser) return;
+
+            updateUserProfile();
+            loadRecommendedCareers();
+            loadSavedCareers();
+        }
+
+        function loadRecommendedCareers() {
+            const container = document.getElementById('recommendedCareers');
+            if (!container) return;
+
+            const quizResults = currentUser.quizResults || {};
+
+            if (Object.keys(quizResults).length === 0) {
+                container.innerHTML = '<p class="text-gray-600">Complete the career quiz to get personalized recommendations</p>';
+                return;
+            }
+
+            // Simple recommendation based on quiz completion
+            const recommendations = careers.slice(0, 5);
+
+            container.innerHTML = recommendations.map(career => `
+                <div class="bg-gray-50 rounded-lg p-3 cursor-pointer hover:bg-gray-100 transition duration-300" onclick="showCareerDetails('${career._id || career.id}')">
+                    <h5 class="font-semibold text-blue-600">${career.name}</h5>
+                    <p class="text-sm text-gray-600">${career.category}</p>
+                </div>
+            `).join('');
+        }
+
+        async function loadSavedCareers() {
+            if (!currentUser) return;
+
+            try {
+                const savedCareers = await apiService.getSavedCareers();
+                const containers = [document.getElementById('savedCareers'), document.getElementById('profileSavedCareers')];
+
+                containers.forEach(container => {
+                    if (!container) return;
+
+                    if (!savedCareers || savedCareers.length === 0) {
+                        container.innerHTML = '<p class="text-gray-600">No careers saved yet</p>';
+                        return;
+                    }
+
+                    container.innerHTML = savedCareers.map(career => `
+                        <div class="bg-gray-50 rounded-lg p-3 cursor-pointer hover:bg-gray-100 transition duration-300" onclick="showCareerDetails('${career._id || career.id}')">
+                            <h5 class="font-semibold text-blue-600">${career.name}</h5>
+                            <p class="text-sm text-gray-600">${career.category}</p>
+                        </div>
+                    `).join('');
+                });
+            } catch (error) {
+                console.error('Error loading saved careers:', error);
+            }
+        }
+
+        function loadLatestOpportunities() {
+            setTimeout(() => {
+                const opportunities = [
+                    {
+                        title: "Software Developer Internship at Google",
+                        type: "Internship",
+                        location: "Mumbai",
+                        deadline: "2025-10-15"
+                    },
+                    {
+                        title: "GATE Scholarship Program",
+                        type: "Scholarship",
+                        amount: "₹50,000",
+                        deadline: "2025-11-30"
+                    },
+                    {
+                        title: "Data Science Bootcamp",
+                        type: "Course",
+                        provider: "Coursera",
+                        duration: "3 months"
+                    }
+                ];
+
+                const container = document.getElementById('latestOpportunities');
+                if (container) {
+                    container.innerHTML = opportunities.map(opp => `
+                        <div class="bg-white border rounded-lg p-4 mb-4">
+                            <h5 class="font-semibold text-gray-800">${opp.title}</h5>
+                            <p class="text-sm text-gray-600 mb-2">
+                                ${opp.type} • ${opp.location || opp.provider || opp.amount}
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">
+                                    ${opp.deadline ? 'Deadline: ' + opp.deadline : opp.duration || ''}
+                                </span>
+                                <button class="text-blue-600 text-sm font-semibold hover:underline">
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }, 1000);
+        }
+
+        // Quiz Functions
+        const quizData = {
+            interest: {
+                title: "Career Interest Assessment",
+                questions: [
+                    {
+                        question: "What type of activities do you enjoy most?",
+                        type: "multiple",
+                        options: [
+                            { text: "Working with technology and computers", value: "technology" },
+                            { text: "Helping and caring for others", value: "healthcare" },
+                            { text: "Creative and artistic pursuits", value: "arts" },
+                            { text: "Business and entrepreneurship", value: "business" },
+                            { text: "Teaching and education", value: "education" }
+                        ]
+                    },
+                    {
+                        question: "Which work environment appeals to you most?",
+                        type: "multiple",
+                        options: [
+                            { text: "Office or corporate setting", value: "business" },
+                            { text: "Laboratory or research facility", value: "science" },
+                            { text: "Hospital or clinic", value: "healthcare" },
+                            { text: "School or university", value: "education" },
+                            { text: "Outdoor or field work", value: "outdoor" }
+                        ]
+                    },
+                    {
+                        question: "How important is job security to you?",
+                        type: "likert",
+                        scale: 5,
+                        labels: ["Not Important", "Slightly Important", "Moderately Important", "Very Important", "Extremely Important"]
+                    },
+                    {
+                        question: "How much do you value work-life balance?",
+                        type: "likert",
+                        scale: 5,
+                        labels: ["Not Important", "Slightly Important", "Moderately Important", "Very Important", "Extremely Important"]
+                    },
+                    {
+                        question: "Which subjects did you enjoy most in school?",
+                        type: "multiple",
+                        options: [
+                            { text: "Mathematics and Physics", value: "stem" },
+                            { text: "Biology and Chemistry", value: "life_sciences" },
+                            { text: "History and Literature", value: "humanities" },
+                            { text: "Art and Music", value: "arts" },
+                            { text: "Economics and Business Studies", value: "business" }
+                        ]
+                    }
+                ]
+            },
+            aptitude: {
+                title: "Aptitude Assessment",
+                questions: [
+                    {
+                        question: "If a train travels 60 km in 45 minutes, what is its speed in km/h?",
+                        type: "multiple",
+                        options: [
+                            { text: "60 km/h", value: "wrong" },
+                            { text: "75 km/h", value: "wrong" },
+                            { text: "80 km/h", value: "correct" },
+                            { text: "90 km/h", value: "wrong" }
+                        ]
+                    },
+                    {
+                        question: "Which number comes next in the sequence: 2, 6, 12, 20, 30, ?",
+                        type: "multiple",
+                        options: [
+                            { text: "40", value: "wrong" },
+                            { text: "42", value: "correct" },
+                            { text: "44", value: 'wrong' },
+                            { text: "46", value: "wrong" }
+                        ]
+                    },
+                    {
+                        question: "How confident are you in solving complex problems?",
+                        type: "likert",
+                        scale: 5,
+                        labels: ["Not Confident", "Slightly Confident", "Moderately Confident", "Very Confident", "Extremely Confident"]
+                    },
+                    {
+                        question: "Rate your creative thinking abilities:",
+                        type: "likert",
+                        scale: 5,
+                        labels: ["Poor", "Below Average", "Average", "Above Average", "Excellent"]
+                    },
+                    {
+                        question: "How do you approach learning new concepts?",
+                        type: "multiple",
+                        options: [
+                            { text: "Visual learning with diagrams and charts", value: "visual" },
+                            { text: "Reading and writing notes", value: "reading" },
+                            { text: "Hands-on practice and experimentation", value: "kinesthetic" },
+                            { text: "Discussion and verbal explanation", value: "auditory" }
+                        ]
+                    }
+                ]
+            },
+            personality: {
+                title: "Personality Assessment",
+                questions: [
+                    {
+                        question: "In group settings, you typically:",
+                        type: "multiple",
+                        options: [
+                            { text: "Take charge and lead discussions", value: "leadership" },
+                            { text: "Contribute ideas when asked", value: "collaborative" },
+                            { text: "Prefer to listen and observe", value: "analytical" },
+                            { text: "Work better independently", value: "independent" }
+                        ]
+                    },
+                    {
+                        question: "When facing a deadline, you:",
+                        type: "multiple",
+                        options: [
+                            { text: "Plan ahead and work steadily", value: "organized" },
+                            { text: "Work best under pressure", value: "adaptive" },
+                            { text: "Break tasks into smaller parts", value: "systematic" },
+                            { text: "Seek help from others", value: "collaborative" }
+                        ]
+                    },
+                    {
+                        question: "Rate your communication skills:",
+                        type: "likert",
+                        scale: 5,
+                        labels: ["Poor", "Below Average", "Average", "Above Average", "Excellent"]
+                    },
+                    {
+                        question: "How comfortable are you with public speaking?",
+                        type: "likert",
+                        scale: 5,
+                        labels: ["Very Uncomfortable", "Uncomfortable", "Neutral", "Comfortable", "Very Comfortable"]
+                    },
+                    {
+                        question: "Your ideal work style is:",
+                        type: "multiple",
+                        options: [
+                            { text: "Structured with clear guidelines", value: "structured" },
+                            { text: "Flexible with room for creativity", value: "creative" },
+                            { text: "Collaborative team environment", value: "team" },
+                            { text: "Independent with minimal supervision", value: "independent" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function startQuiz(quizType) {
+            currentQuiz = quizType;
+            currentQuestionIndex = 0;
+            quizAnswers = [];
+
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const quiz = quizData[currentQuiz];
+            const question = quiz.questions[currentQuestionIndex];
+
+            document.getElementById('quizTitle').textContent = quiz.title;
+            document.getElementById('quizProgress').textContent = `Question ${currentQuestionIndex + 1} of ${quiz.questions.length}`;
+
+            const progress = ((currentQuestionIndex + 1) / quiz.questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            const container = document.getElementById('questionContainer');
+
+            if (question.type === 'multiple') {
+                container.innerHTML = `
+                    <h4 class="text-xl font-semibold mb-6">${question.question}</h4>
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <label class="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition duration-300">
+                                <input type="radio" name="question${currentQuestionIndex}" value="${option.value}" class="text-blue-600">
+                                <span>${option.text}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (question.type === 'likert') {
+                container.innerHTML = `
+                    <h4 class="text-xl font-semibold mb-6">${question.question}</h4>
+                    <div class="space-y-4">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>${question.labels[0]}</span>
+                            <span>${question.labels[question.labels.length - 1]}</span>
+                        </div>
+                        <div class="flex justify-between space-x-2">
+                            ${Array.from({ length: question.scale }, (_, i) => `
+                                <label class="flex flex-col items-center cursor-pointer">
+                                    <input type="radio" name="question${currentQuestionIndex}" value="${i + 1}" class="mb-2">
+                                    <span class="text-xs text-center">${question.labels[i] || i + 1}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('prevQuestion').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextQuestion').textContent =
+                currentQuestionIndex === quiz.questions.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        function nextQuestion() {
+            const selectedAnswer = document.querySelector(`input[name="question${currentQuestionIndex}"]:checked`);
+
+            if (!selectedAnswer) {
+                showNotification('Please select an answer before proceeding', 'error');
+                return;
+            }
+
+            quizAnswers[currentQuestionIndex] = selectedAnswer.value;
+
+            if (currentQuestionIndex < quizData[currentQuiz].questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        async function finishQuiz() {
+            const score = calculateQuizScore();
+            const recommendations = getQuizRecommendations(currentQuiz, quizAnswers);
+
+            try {
+                await apiService.saveQuizResults({
+                    quizType: currentQuiz,
+                    answers: quizAnswers.map((answer, index) => ({
+                        questionIndex: index,
+                        answer: answer,
+                        score: answer === 'correct' ? 10 : 5
+                    })),
+                    totalScore: score,
+                    recommendations: recommendations
+                });
+
+                // Refresh user data
+                currentUser = await apiService.getCurrentUser();
+                showQuizResults(score, recommendations);
+            } catch (error) {
+                console.error('Error saving quiz results:', error);
+                showNotification('Error saving quiz results', 'error');
+                showQuizResults(score, recommendations);
+            }
+        }
+
+        function calculateQuizScore() {
+            let score = 0;
+            quizAnswers.forEach(answer => {
+                if (answer === 'correct') score += 10;
+                else if (typeof answer === 'string' && !isNaN(answer)) score += parseInt(answer) * 2;
+                else score += 5;
+            });
+            return Math.min(score, 100);
+        }
+
+        function showQuizResults(score, recommendations) {
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('quizResults').classList.remove('hidden');
+
+            document.getElementById('resultsContent').innerHTML = `
+                <div class="text-center mb-8">
+                    <div class="w-32 h-32 mx-auto mb-4 relative">
+                        <svg class="w-32 h-32 transform -rotate-90">
+                            <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="transparent" />
+                            <circle cx="64" cy="64" r="56" stroke="#3b82f6" stroke-width="8" fill="transparent"
+                                stroke-dasharray="${351.858}" stroke-dashoffset="${351.858 - (score / 100) * 351.858}"
+                                class="transition-all duration-1000 ease-out" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-2xl font-bold text-blue-600">${score}%</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-gray-800">Quiz Completed!</h4>
+                    <p class="text-gray-600 mt-2">Here are your personalized recommendations:</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    ${recommendations.map(rec => `
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h5 class="text-lg font-semibold text-blue-600 mb-2">${rec.title}</h5>
+                            <p class="text-gray-700 mb-3">${rec.description}</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${rec.careers.map(career => `
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${career}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            showNotification('Quiz completed successfully!', 'success');
+            updateUserProfile();
+        }
+
+        function getQuizRecommendations(quizType, answers) {
+            const recommendations = {
+                interest: [
+                    {
+                        title: "Technology & Innovation",
+                        description: "You show strong interest in technology and problem-solving.",
+                        careers: ["Software Developer", "Data Scientist", "Cybersecurity Analyst", "AI Engineer"]
+                    },
+                    {
+                        title: "Creative & Artistic",
+                        description: "Your creative mindset aligns with artistic and design fields.",
+                        careers: ["Graphic Designer", "Content Creator", "Marketing Specialist", "Architect"]
+                    }
+                ],
+                aptitude: [
+                    {
+                        title: "Analytical & Logical",
+                        description: "Strong analytical skills indicate suitability for technical roles.",
+                        careers: ["Software Engineer", "Data Analyst", "Research Scientist", "Financial Analyst"]
+                    },
+                    {
+                        title: "Creative Problem Solver",
+                        description: "Creative thinking abilities suit innovative and design roles.",
+                        careers: ["Product Manager", "UX Designer", "Innovation Consultant", "Entrepreneur"]
+                    }
+                ],
+                personality: [
+                    {
+                        title: "Natural Leader",
+                        description: "Leadership qualities make you suitable for management roles.",
+                        careers: ["Project Manager", "Business Analyst", "Team Lead", "Consultant"]
+                    },
+                    {
+                        title: "Independent Worker",
+                        description: "Self-directed work style suits autonomous roles.",
+                        careers: ["Freelance Developer", "Researcher", "Writer", "Consultant"]
+                    }
+                ]
+            };
+
+            return recommendations[quizType] || [];
+        }
+
+        // Career Database Functions
+        function generateCareersDatabase() {
+            careers = [
+                {
+                    id: 'software-engineer',
+                    name: 'Software Engineer',
+                    category: 'technology',
+                    description: 'Design, develop, and maintain software applications and systems.',
+                    salary: { min: 400000, max: 2500000, currency: 'INR' },
+                    education: 'Bachelor\'s in Computer Science or related field',
+                    skills: ['Programming', 'Problem Solving', 'System Design', 'Testing', 'Version Control'],
+                    roadmap: [
+                        'Complete Bachelor\'s degree in Computer Science/IT',
+                        'Learn programming languages (Java, Python, C++)',
+                        'Build projects and contribute to open source',
+                        'Gain internship experience',
+                        'Apply for entry-level positions',
+                        'Continuously learn new technologies'
+                    ],
+                    recruiters: ['Google', 'Microsoft', 'Amazon', 'TCS', 'Infosys', 'Wipro']
+                },
+                {
+                    id: 'data-scientist',
+                    name: 'Data Scientist',
+                    category: 'technology',
+                    description: 'Analyze complex data to help organizations make informed decisions.',
+                    salary: { min: 600000, max: 3000000, currency: 'INR' },
+                    education: 'Bachelor\'s in Mathematics, Statistics, Computer Science, or related field',
+                    skills: ['Python/R', 'Machine Learning', 'Statistics', 'Data Visualization', 'SQL'],
+                    roadmap: [
+                        'Complete Bachelor\'s degree in relevant field',
+                        'Learn programming (Python/R) and statistics',
+                        'Master machine learning algorithms',
+                        'Work on data science projects',
+                        'Gain experience through internships',
+                        'Build a strong portfolio on GitHub'
+                    ],
+                    recruiters: ['Netflix', 'Uber', 'Flipkart', 'Amazon', 'Google', 'Facebook']
+                },
+                {
+                    id: 'web-developer',
+                    name: 'Web Developer',
+                    category: 'technology',
+                    description: 'Create and maintain websites and web applications.',
+                    salary: { min: 300000, max: 1500000, currency: 'INR' },
+                    education: 'Bachelor\'s in Computer Science or related field',
+                    skills: ['HTML/CSS', 'JavaScript', 'React', 'Node.js', 'Responsive Design'],
+                    roadmap: [
+                        'Learn HTML, CSS, and JavaScript fundamentals',
+                        'Master frontend frameworks like React or Vue',
+                        'Learn backend development with Node.js or Python',
+                        'Build portfolio projects',
+                        'Apply for internships or entry-level positions',
+                        'Stay updated with latest web technologies'
+                    ],
+                    recruiters: ['Startups', 'IT Companies', 'E-commerce', 'Digital Agencies']
+                },
+                {
+                    id: 'nurse',
+                    name: 'Nurse',
+                    category: 'healthcare',
+                    description: 'Provide patient care, educate patients and the public about health conditions.',
+                    salary: { min: 250000, max: 800000, currency: 'INR' },
+                    education: 'Diploma or Bachelor\'s in Nursing',
+                    skills: ['Patient Care', 'Medical Knowledge', 'Communication', 'Empathy', 'Emergency Response'],
+                    roadmap: [
+                        'Complete nursing diploma or degree',
+                        'Obtain nursing license',
+                        'Gain clinical experience',
+                        'Specialize in specific area if desired',
+                        'Pursue advanced degrees for career growth',
+                        'Continuous professional development'
+                    ],
+                    recruiters: ['Hospitals', 'Clinics', 'Nursing Homes', 'Government Health Departments']
+                }
+            ];
+
+            // Add more careers to reach a larger database
+            const additionalCareers = generateMoreCareers();
+            careers = [...careers, ...additionalCareers];
+
+            displayedCareers = careers.slice(0, careersPerPage);
+        }
+
+        function generateMoreCareers() {
+            const moreCareers = [
+                { name: 'Mobile App Developer', category: 'technology', salary: { min: 400000, max: 2000000 } },
+                { name: 'Pharmacist', category: 'healthcare', salary: { min: 300000, max: 1000000 } },
+                { name: 'Civil Engineer', category: 'engineering', salary: { min: 300000, max: 1500000 } },
+                { name: 'Mechanical Engineer', category: 'engineering', salary: { min: 350000, max: 1800000 } },
+                { name: 'Teacher', category: 'education', salary: { min: 200000, max: 600000 } },
+                { name: 'Accountant', category: 'finance', salary: { min: 250000, max: 800000 } },
+                { name: 'Marketing Manager', category: 'business', salary: { min: 400000, max: 2000000 } },
+                { name: 'Graphic Designer', category: 'arts', salary: { min: 200000, max: 800000 } },
+                { name: 'Doctor', category: 'healthcare', salary: { min: 600000, max: 3000000 } }
+            ];
+
+            return moreCareers.map((template, index) => ({
+                id: template.name.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+                name: template.name,
+                category: template.category,
+                description: `Professional working in ${template.name} field with expertise in ${template.category}.`,
+                salary: template.salary,
+                education: 'Relevant Bachelor\'s degree or equivalent qualification',
+                skills: ['Communication', 'Problem Solving', 'Team Work', 'Technical Skills', 'Analytical Thinking'],
+                roadmap: [
+                    'Complete relevant education and training',
+                    'Gain practical experience through internships',
+                    'Develop specialized skills in the field',
+                    'Build professional network',
+                    'Apply for entry-level positions',
+                    'Continue professional development'
+                ],
+                recruiters: ['Top Companies', 'Government Organizations', 'Private Sector', 'MNCs']
+            }));
+        }
+
+        function loadCareers() {
+            displayCareerGrid();
+        }
+
+        function displayCareerGrid() {
+            const container = document.getElementById('careerGrid');
+            if (!container) return;
+
+            container.innerHTML = displayedCareers.map(career => `
+                <div class="career-card bg-white rounded-lg shadow-md overflow-hidden cursor-pointer" onclick="showCareerDetails('${career.id}')">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">${career.name}</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">${career.category}</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">${career.description}</p>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-green-600">
+                                <span class="mr-2">💰</span>
+                                <span class="font-semibold">₹${(career.salary.min / 100000).toFixed(1)} - ${(career.salary.max / 100000).toFixed(1)} LPA</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <span class="mr-2">🎓</span>
+                                <span class="text-sm">${career.education}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${career.skills.slice(0, 3).map(skill => `
+                                <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">${skill}</span>
+                            `).join('')}
+                            ${career.skills.length > 3 ? '<span class="text-xs text-gray-500">+' + (career.skills.length - 3) + ' more</span>' : ''}
+                        </div>
+                        
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300" onclick="event.stopPropagation(); showCareerDetails('${career.id}')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCareers() {
+            const searchTerm = document.getElementById('careerSearch')?.value.toLowerCase() || '';
+            const categoryFilter = document.getElementById('categoryFilter')?.value || '';
+            const salaryFilter = document.getElementById('salaryFilter')?.value || '';
+
+            let filtered = careers.filter(career => {
+                const matchesSearch = career.name.toLowerCase().includes(searchTerm) ||
+                    career.description.toLowerCase().includes(searchTerm) ||
+                    career.skills.some(skill => skill.toLowerCase().includes(searchTerm));
+
+                const matchesCategory = !categoryFilter || career.category === categoryFilter;
+
+                let matchesSalary = true;
+                if (salaryFilter) {
+                    const [min, max] = salaryFilter.split('-').map(x => x === '+' ? Infinity : parseInt(x) * 100000);
+                    const careerMin = career.salary.min;
+                    const careerMax = career.salary.max;
+
+                    if (salaryFilter === '25+') {
+                        matchesSalary = careerMin >= 2500000;
+                    } else {
+                        matchesSalary = careerMax >= min && careerMin <= (max || Infinity);
+                    }
+                }
+
+                return matchesSearch && matchesCategory && matchesSalary;
+            });
+
+            displayedCareers = filtered.slice(0, careersPerPage * (currentPage + 1));
+            displayCareerGrid();
+
+            const loadMoreBtn = document.getElementById('loadMoreCareers');
+            if (loadMoreBtn) {
+                loadMoreBtn.style.display = displayedCareers.length >= filtered.length ? 'none' : 'block';
+            }
+        }
+
+        function loadMoreCareers() {
+            currentPage++;
+            const startIndex = currentPage * careersPerPage;
+            const endIndex = startIndex + careersPerPage;
+            const newCareers = careers.slice(startIndex, endIndex);
+
+            displayedCareers = [...displayedCareers, ...newCareers];
+            displayCareerGrid();
+
+            if (displayedCareers.length >= careers.length) {
+                const loadMoreBtn = document.getElementById('loadMoreCareers');
+                if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+            }
+        }
+
+        function showCareerDetails(careerId) {
+            const career = careers.find(c => c.id === careerId);
+
+            if (!career) {
+                console.error('Career not found:', careerId);
+                return;
+            }
+
+            document.getElementById('careerModalTitle').textContent = career.name;
+            document.getElementById('careerModal').classList.remove('hidden');
+
+            const modalContent = document.getElementById('careerModalContent');
+            modalContent.innerHTML = `
+                <div class="md:col-span-2">
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h4 class="text-xl font-semibold mb-4">Career Overview</h4>
+                        <p class="text-gray-700 mb-3">${career.description}</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2">Education Required</h5>
+                                <p class="text-gray-600">${career.education}</p>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2">Category</h5>
+                                <p class="text-gray-600 capitalize">${career.category}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h4 class="text-xl font-semibold mb-4">Career Roadmap</h4>
+                        <div class="space-y-4">
+                            ${career.roadmap.map((step, index) => `
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                                        ${index + 1}
+                                    </div>
+                                    <p class="text-gray-700">${step}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h4 class="text-xl font-semibold mb-4">Required Skills</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${career.skills.map(skill => `
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${skill}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="bg-gradient-to-r from-green-400 to-green-600 text-white rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-3">💰 Salary Range</h4>
+                        <p class="text-2xl font-bold mb-2">₹${(career.salary.min / 100000).toFixed(1)} - ${(career.salary.max / 100000).toFixed(1)} LPA</p>
+                        <p class="text-sm opacity-90">Entry level to experienced professional</p>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h4 class="text-lg font-semibold mb-3">🏢 Top Recruiters</h4>
+                        <div class="space-y-2">
+                            ${career.recruiters.map(recruiter => `
+                                <div class="bg-white border rounded-lg p-3 text-center">
+                                    <span class="font-medium text-gray-800">${recruiter}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeCareerModal() {
+            document.getElementById('careerModal').classList.add('hidden');
+        }
+
+        async function saveCareer() {
+            if (!currentUser) {
+                showNotification('Please login to save careers', 'error');
+                return;
+            }
+
+            const careerName = document.getElementById('careerModalTitle').textContent;
+            const career = careers.find(c => c.name === careerName);
+
+            if (!career) return;
+
+            try {
+                await apiService.saveCareer(career.id);
+                document.getElementById('saveCareerIcon').textContent = '✅';
+                showNotification('Career saved successfully!', 'success');
+
+                // Refresh user data
+                currentUser = await apiService.getCurrentUser();
+                updateUserProfile();
+            } catch (error) {
+                showNotification('Error saving career', 'error');
+            }
+        }
+
+        function shareCareer() {
+            const careerName = document.getElementById('careerModalTitle').textContent;
+            const shareText = `Check out this career: ${careerName} on Career Compass!`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Career Compass',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showNotification('Career details copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        // Scholarships Functions
+        function loadScholarships() {
+            const scholarships = [
+                {
+                    name: 'National Merit Scholarship',
+                    type: 'merit',
+                    amount: '₹50,000',
+                    level: 'undergraduate',
+                    country: 'india',
+                    deadline: '2025-12-31',
+                    description: 'Merit-based scholarship for outstanding academic performance'
+                },
+                {
+                    name: 'Fulbright-Nehru Fellowship',
+                    type: 'international',
+                    amount: '$25,000',
+                    level: 'graduate',
+                    country: 'usa',
+                    deadline: '2025-11-15',
+                    description: 'For Indian students pursuing higher studies in the USA'
+                }
+            ];
+
+            displayScholarships(scholarships);
+        }
+
+        function displayScholarships(scholarships) {
+            const container = document.getElementById('scholarshipsGrid');
+            if (!container) return;
+
+            container.innerHTML = scholarships.map(scholarship => `
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">${scholarship.name}</h3>
+                        <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm capitalize">${scholarship.type}</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-4">${scholarship.description}</p>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Amount:</span>
+                            <span class="font-semibold text-green-600">${scholarship.amount}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Level:</span>
+                            <span class="capitalize">${scholarship.level}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Country:</span>
+                            <span class="capitalize">${scholarship.country}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Deadline:</span>
+                            <span class="text-red-600">${scholarship.deadline}</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition duration-300">
+                        View Details
+                    </button>
+                </div>
+            `).join('');            // ...existing code...
+            function displayScholarships(scholarships) {
+                const container = document.getElementById('scholarshipsGrid');
+                if (!container) return;
+
+                container.innerHTML = scholarships.map(scholarship => {
+                    // Check for National Merit Scholarship
+                    if (scholarship.name === 'National Merit Scholarship') {
+                        return `
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-xl font-semibold text-gray-800">${scholarship.name}</h3>
+                                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm capitalize">${scholarship.type}</span>
+                                </div>
+                                
+                                <p class="text-gray-600 mb-4">${scholarship.description}</p>
+                                
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Amount:</span>
+                                        <span class="font-semibold text-green-600">${scholarship.amount}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Level:</span>
+                                        <span class="capitalize">${scholarship.level}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Country:</span>
+                                        <span class="capitalize">${scholarship.country}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Deadline:</span>
+                                        <span class="text-red-600">${scholarship.deadline}</span>
+                                    </div>
+                                </div>
+                                
+                                <a href="https://www.nationalmerit.org/s/1758/start.aspx?gid=2&pgid=61" target="_blank" rel="noopener"
+                                    class="w-full block bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition duration-300 text-center">
+                                    View Details
+                                </a>
+                            </div>
+                        `;
+                    } else {
+                        return `
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-xl font-semibold text-gray-800">${scholarship.name}</h3>
+                                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm capitalize">${scholarship.type}</span>
+                                </div>
+                                
+                                <p class="text-gray-600 mb-4">${scholarship.description}</p>
+                                
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Amount:</span>
+                                        <span class="font-semibold text-green-600">${scholarship.amount}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Level:</span>
+                                        <span class="capitalize">${scholarship.level}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Country:</span>
+                                        <span class="capitalize">${scholarship.country}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Deadline:</span>
+                                        <span class="text-red-600">${scholarship.deadline}</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition duration-300">
+                                    View Details
+                                </button>
+                            </div>
+                        `;
+                    }
+                }).join('');
+            }
+            // ...existing code...            // ...existing code...
+            function displayScholarships(scholarships) {
+                const container = document.getElementById('scholarshipsGrid');
+                if (!container) return;
+
+                container.innerHTML = scholarships.map(scholarship => {
+                    // Check for National Merit Scholarship
+                    if (scholarship.name === 'National Merit Scholarship') {
+                        return `
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-xl font-semibold text-gray-800">${scholarship.name}</h3>
+                                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm capitalize">${scholarship.type}</span>
+                                </div>
+                                
+                                <p class="text-gray-600 mb-4">${scholarship.description}</p>
+                                
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Amount:</span>
+                                        <span class="font-semibold text-green-600">${scholarship.amount}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Level:</span>
+                                        <span class="capitalize">${scholarship.level}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Country:</span>
+                                        <span class="capitalize">${scholarship.country}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Deadline:</span>
+                                        <span class="text-red-600">${scholarship.deadline}</span>
+                                    </div>
+                                </div>
+                                
+                                <a href="https://www.nationalmerit.org/s/1758/start.aspx?gid=2&pgid=61" target="_blank" rel="noopener"
+                                    class="w-full block bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition duration-300 text-center">
+                                    View Details
+                                </a>
+                            </div>
+                        `;
+                    } else {
+                        return `
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-xl font-semibold text-gray-800">${scholarship.name}</h3>
+                                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm capitalize">${scholarship.type}</span>
+                                </div>
+                                
+                                <p class="text-gray-600 mb-4">${scholarship.description}</p>
+                                
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Amount:</span>
+                                        <span class="font-semibold text-green-600">${scholarship.amount}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Level:</span>
+                                        <span class="capitalize">${scholarship.level}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Country:</span>
+                                        <span class="capitalize">${scholarship.country}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Deadline:</span>
+                                        <span class="text-red-600">${scholarship.deadline}</span>
+                                    </div>
+                                </div>
+                               <button 
+  class="w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700 transition duration-300"
+  onclick="window.open('https://www.nationalmerit.org/s/1758/start.aspx?gid=2&pgid=61', '_blank')">
+  View Details
+</button>
+
+                                
+                            </div>
+                        `;
+                    }
+                }).join('');
+            }
+            // ...existing code...
+        }
+
+        function filterScholarships() {
+            showNotification('Scholarship filters applied!', 'success');
+        }
+
+        function editProfile() {
+            showNotification('Profile edit feature coming soon!', 'success');
+        }
+
+        // Utility Functions
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function showForgotPassword() {
+            showNotification('Password reset feature coming soon!', 'info');
+        }
+
+        function setupEventListeners() {
+            // New auth forms
+            document.getElementById('loginFormNew').addEventListener('submit', handleLogin);
+            document.getElementById('registerFormNew').addEventListener('submit', handleRegister);
+
+            // Search and filters
+            const careerSearch = document.getElementById('careerSearch');
+            if (careerSearch) {
+                careerSearch.addEventListener('input', debounce(filterCareers, 300));
+            }
+        }
+
+        // Initialize Mermaid
+        function initializeMermaid() {
+            mermaid.initialize({
+                startOnLoad: true,
+                theme: 'default',
+                themeVariables: {
+                    primaryColor: '#3b82f6',
+                    primaryTextColor: '#ffffff',
+                    primaryBorderColor: '#1d4ed8',
+                    lineColor: '#374151',
+                    sectionBkgColor: '#f3f4f6',
+                    altSectionBkgColor: '#e5e7eb',
+                    gridColor: '#d1d5db',
+                    secondaryColor: '#10b981',
+                    tertiaryColor: '#f59e0b'
+                }
+            });
+        }
+
+        // Performance optimization
+        function optimizePerformance() {
+            // Lazy loading for images
+            const images = document.querySelectorAll('img[data-src]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            images.forEach(img => imageObserver.observe(img));
+
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // Call performance optimization when DOM is loaded
+        document.addEventListener('DOMContentLoaded', optimizePerformance);
+
+        // Compass rotation effect
+        let rotation = 0;
+        setInterval(() => {
+            rotation += 0.5;
+            const compassNeedle = document.querySelector('.compass-needle');
+            if (compassNeedle) {
+                compassNeedle.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+            }
+        }, 100);
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function () {
+            const formInputs = document.querySelectorAll('.form-input-new');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function () {
+                    this.parentElement.style.transform = 'scale(1.02)';
+                });
+
+                input.addEventListener('blur', function () {
+                    this.parentElement.style.transform = 'scale(1)';
+                });
+            });
+        });
+
+        // Export functions for external use
+        window.CareerCompass = {
+            showSection,
+            startQuiz,
+            showCareerDetails,
+            filterCareers,
+            saveCareer,
+            shareCareer,
+            logout
+        };
+
+        // Final initialization
+        console.log('Career Compass initialized successfully!');
+    </script>
+</body>
+
+</html>
